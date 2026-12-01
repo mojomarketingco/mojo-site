@@ -1422,37 +1422,6 @@ p a:not(.btn), li a:not(.btn), .small a, .cm-note a, .legal a, .ans a, .lead a{ 
 .no-js .race__stop::before{ background:var(--teal); border-color:var(--teal); }
 .no-js .race__call{ opacity:1; transform:none; }
 
-/* ============================================================
-   What we do — real campaign photography, asymmetric
-   ============================================================ */
-.wd{ display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); grid-template-rows:auto auto; gap:24px; margin-top:8px; }
-.wd__item{ position:relative; display:grid; background:var(--card); border:1px solid var(--grey-light); border-radius:var(--radius); overflow:hidden;
-  box-shadow:0 1px 0 rgba(6,16,13,.03), 0 18px 40px -26px rgba(6,16,13,.28);
-  transition:transform .4s var(--ease), box-shadow .4s var(--ease); }
-.wd__item:hover{ transform:translateY(-4px); box-shadow:0 1px 0 rgba(6,16,13,.03), 0 28px 54px -26px rgba(6,16,13,.34); }
-.wd__item:not(.wd__item--lead){ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
-.wd__item--lead{ grid-row:1 / span 2; grid-template-rows:minmax(280px,1fr) auto; }
-.wd__ph{ position:relative; margin:0; overflow:hidden; min-height:240px; background:var(--grey-light); }
-.wd__ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); }
-.wd__item:hover .wd__ph img{ transform:scale(1.04); }
-.wd__tag{ position:absolute; left:14px; bottom:14px; white-space:nowrap; display:inline-flex; align-items:center; gap:8px; padding:8px 13px 8px 11px; border-radius:999px;
-  background:rgba(10,21,18,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--paper); font-size:13px; font-weight:500; }
-.wd__tag i{ width:7px; height:7px; border-radius:50%; background:var(--teal-lift); box-shadow:0 0 0 3px rgba(127,196,177,.25); }
-.wd__body{ padding:26px 26px 28px; display:flex; flex-direction:column; }
-.wd__item--lead .wd__body{ padding:30px 32px 34px; }
-.wd__n{ font-size:var(--t-label); font-weight:600; letter-spacing:1.6px; color:var(--teal); margin-bottom:10px; font-variant-numeric:tabular-nums; }
-.wd__body h3{ font-size:clamp(22px,2.1vw,28px); line-height:1.1; margin:0 0 10px; }
-.wd__body p{ font-size:var(--t-small); margin:0 0 18px; max-width:46ch; }
-.wd .wp__chips{ margin-top:auto; }
-.wd .wp__chips li{ border:1px solid var(--grey-light); background:#fff; font-weight:500; color:var(--ink); font-size:14px; padding:6px 12px 6px 9px; }
-.wd .wp__chips svg{ color:var(--teal); width:16px; height:16px; }
-@media (max-width:980px){
-  .wd{ grid-template-columns:minmax(0,1fr); }
-  .wd__item--lead{ grid-row:auto; grid-template-rows:auto auto; }
-  .wd__item--lead .wd__ph{ aspect-ratio:4/3; }
-}
-@media (max-width:620px){
-  .wd__item:not(.wd__item--lead){ grid-template-columns:minmax(0,1fr); }
-  .wd__item:not(.wd__item--lead) .wd__ph{ aspect-ratio:4/3; min-height:0; }
-}
-@media (prefers-reduced-motion: reduce){ .wd__item, .wd__ph img{ transition:none; } }
+/* What we do — campaign photos in place of the illustrations */
+.wp__art--photo{ overflow:hidden; position:relative; }
+.wp__art--photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
