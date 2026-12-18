@@ -232,7 +232,7 @@
   var slider = $('#calcSlider');
   if (slider) {
     var calcVal = $('#calcVal'), outAgent = $('#outAgent'), outKept = $('#outKept');
-    var MOJO = 12000, RATE = 0.02, VAT = 1.18;
+    var MOJO = 15000, RATE = 0.02, VAT = 1.18;
     var cur = { agent: +slider.value * RATE * VAT, kept: Math.max(0, +slider.value * RATE * VAT - MOJO) };
     function tween(key, to, el) {
       var from = cur[key], t0 = null, dur = reduce ? 0 : 420;
