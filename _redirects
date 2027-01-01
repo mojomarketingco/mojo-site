@@ -1,4 +1,0 @@
-# Old Netlify site paths, so anything already shared keeps working
-/index.html   /            301
-/work.html    /sell-with-us    301
-/work         /sell-with-us    301
