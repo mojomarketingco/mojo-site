@@ -1,0 +1,89 @@
+/* ============================================================
+   Small additions for the 2027 offers. Loads after site.css,
+   which holds the whole design. Uses its colors and shapes.
+   ============================================================ */
+
+/* The First Ten. Ends when spots.txt says 0 (js/site.js) or on February 1
+   (script in each page's head). One small house per spot; taken ones fade. */
+.promo-off,.promo-over .promo-on{ display:none !important; }
+.promo-over .promo-off{ display:inline !important; }
+.promo-pill{ display:table; margin:0 0 26px; padding:9px 18px; border:1px solid var(--teal-lift); border-radius:999px; color:var(--paper); font-size:15px; line-height:1.4; text-decoration:none; }
+.promo-pill:hover{ color:var(--paper); background:rgba(127,196,177,.14); }
+.promo-pill b{ font-weight:600; color:var(--teal-lift); margin-right:6px; }
+.promo-pill u{ margin-left:6px; text-underline-offset:3px; }
+.promo-note{ margin:18px 0 0; font-size:var(--t-small); color:var(--ink); }
+.promo-note strong{ font-weight:600; }
+.spots{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:12px; }
+.spots[hidden]{ display:none; }
+.spots__row{ display:flex; gap:5px; }
+.spots i{ width:16px; height:19px; background:var(--teal); clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%); }
+.spots i.is-taken{ opacity:.2; }
+.spots b{ font-size:var(--t-small); font-weight:600; }
+
+/* Same figures as the dark band under the hero, on a light band */
+.band:not(.band--dark) .next .stats__item{ border-color:var(--grey-light); }
+.band:not(.band--dark) .next .stat-fig{ color:var(--ink); }
+.band:not(.band--dark) .next .stat-lab{ color:var(--ink-soft); }
+
+/* See it before you sign */
+.see img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow-card); }
+.see p{ margin:12px 0 0; color:var(--ink-soft); }
+
+/* The ask that closes the featured section */
+.fask{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 48px; margin-top:20px; padding:clamp(26px,3.4vw,44px); border-radius:var(--radius); background:var(--teal); color:var(--paper); }
+.fask > div:first-child{ flex:1 1 360px; }
+.fask h3{ margin:0 0 8px; font-size:clamp(24px,2.6vw,32px); }
+.fask p{ margin:0; max-width:52ch; color:var(--paper); }
+
+/* The video portfolio invite */
+.vask{ margin-top:40px; }
+.vask h3{ margin:0; max-width:24ch; text-wrap:balance; }
+
+
+/* Three featured homes: one large, two beside it */
+@media (min-width:761px){ .fstrip{ grid-template-rows:repeat(2,minmax(0,1fr)); } .fstrip__item--lead{ grid-row:1 / span 2; } }
+/* Phones: with an even number of homes, the last fills its row */
+@media (max-width:760px){ .fstrip__item:last-child:nth-child(even){ grid-column:1 / -1; aspect-ratio:16/10; } }
+
+/* The Mojo List: the agreement box beside its own words */
+.field .agree{ display:flex; align-items:flex-start; gap:12px; font-size:var(--t-small); font-weight:400; letter-spacing:0; text-transform:none; line-height:1.5; color:var(--ink); cursor:pointer; }
+.field .agree input{ flex:none; width:22px; height:22px; margin:1px 0 0; padding:0; accent-color:var(--teal); cursor:pointer; }
+.field .agree input:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+
+/* About: the story beside the two photos */
+@media (min-width:901px){ .team{ grid-template-columns:46fr 54fr; } }
+.story{ margin-top:26px; }
+.story p{ margin:0 0 16px; font-size:18px; line-height:1.6; color:var(--paper); }
+.story p:last-child{ margin-bottom:0; }
+.story strong{ font-weight:600; }
+.story a{ color:var(--teal-lift); }
+.gets{ margin-top:0; padding-top:0; border-top:0; }
+.gets li{ font-size:var(--t-lead,19px); }
+
+/* The offices line under the contact links */
+.footer .offices{ max-width:24ch; line-height:1.5; font-size:15px; color:var(--paper-soft); }
+
+/* Phone-only words and buttons. css/phone.css shows them. */
+.ph,.btn.ph{ display:none; }
+
+/* Form columns may shrink, so nothing is cut off on a tablet held sideways */
+@media (min-width:701px){ .form{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.form .field{ min-width:0; }
+.form input:not([type=checkbox]),.form select,.form textarea{ max-width:100%; }
+
+/* Keyboard and screen reader users can jump past the menu */
+.skip{ position:absolute; left:12px; top:-80px; z-index:200; background:var(--teal); color:var(--offwhite); padding:12px 20px; border-radius:0 0 14px 14px; }
+.skip:focus{ top:0; }
+
+/* Step numbers were too pale to read easily */
+.sstep:not(.is-on) .sstep__n{ color:var(--ink); }
+
+/* Tap-to-open headings and buttons that js/site.js adds on phones */
+.foldh{ all:unset; box-sizing:border-box; cursor:pointer; display:block; width:100%; }
+.foldh:focus-visible,.foldm:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+.foldm{ display:none; }
+
+/* The floating WhatsApp button steps aside while a form is on screen, so it never covers a button */
+.wa{ transition:transform var(--d-small) var(--ease),opacity var(--d-small) var(--ease),visibility var(--d-small); }
+.wa.is-away{ opacity:0; visibility:hidden; }
+.field [hidden]{ display:none; }
